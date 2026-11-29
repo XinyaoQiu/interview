@@ -9,6 +9,9 @@ class Solution:
         """
         if len(nums) <= 1:
             return
-        non_zero = [x for x in nums if x != 0]
-        zeros = [0] * (len(nums) - len(non_zero))
-        nums[:] = non_zero + zeros
+        # Two pointers: i scans, j is the next slot for a non-zero value.
+        j = 0
+        for i in range(len(nums)):
+            if nums[i] != 0:
+                nums[j], nums[i] = nums[i], nums[j]
+                j += 1
