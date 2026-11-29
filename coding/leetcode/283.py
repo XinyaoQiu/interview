@@ -6,6 +6,7 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         Idea: move all zeroes to the end while keeping the order of non-zero elements.
+        Each non-zero value is swapped forward at most once, so relative order is stable.
 
         Time: O(n), single pass.
         Space: O(1), swaps are done in-place.
