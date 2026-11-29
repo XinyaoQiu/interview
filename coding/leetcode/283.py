@@ -28,4 +28,16 @@ if __name__ == "__main__":
     b = [0]
     s.moveZeroes(b)
     assert b == [0], b
+    cases = [
+        ([], []),
+        ([5], [5]),
+        ([0, 0, 0], [0, 0, 0]),
+        ([1, 2, 3], [1, 2, 3]),
+        ([0, 0, 1], [1, 0, 0]),
+        ([1, 0, 0], [1, 0, 0]),
+        ([-1, 0, -2, 0, 3], [-1, -2, 3, 0, 0]),
+    ]
+    for nums, expected in cases:
+        s.moveZeroes(nums)
+        assert nums == expected, (nums, expected)
     print("all tests passed")
