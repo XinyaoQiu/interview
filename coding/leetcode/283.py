@@ -12,9 +12,9 @@ class Solution:
         """
         if len(nums) <= 1:
             return
-        # Two pointers: i scans, j is the next slot for a non-zero value.
-        j = 0
-        for i in range(len(nums)):
-            if nums[i] != 0:
-                nums[j], nums[i] = nums[i], nums[j]
-                j += 1
+        # Invariant: nums[:insert_pos] holds the non-zero values seen so far, in order.
+        insert_pos = 0
+        for scan in range(len(nums)):
+            if nums[scan] != 0:
+                nums[insert_pos], nums[scan] = nums[scan], nums[insert_pos]
+                insert_pos += 1
