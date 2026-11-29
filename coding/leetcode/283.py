@@ -18,3 +18,14 @@ class Solution:
             if nums[scan] != 0:
                 nums[insert_pos], nums[scan] = nums[scan], nums[insert_pos]
                 insert_pos += 1
+
+
+if __name__ == "__main__":
+    s = Solution()
+    a = [0, 1, 0, 3, 12]
+    s.moveZeroes(a)
+    assert a == [1, 3, 12, 0, 0], a
+    b = [0]
+    s.moveZeroes(b)
+    assert b == [0], b
+    print("all tests passed")
