@@ -40,4 +40,13 @@ if __name__ == "__main__":
     for nums, expected in cases:
         s.moveZeroes(nums)
         assert nums == expected, (nums, expected)
+
+    # Randomized check against a simple reference implementation.
+    import random
+
+    for _ in range(500):
+        nums = [random.choice([0, 0, 1, -2, 7]) for _ in range(random.randint(0, 12))]
+        expected = [x for x in nums if x != 0] + [0] * nums.count(0)
+        s.moveZeroes(nums)
+        assert nums == expected, (nums, expected)
     print("all tests passed")
