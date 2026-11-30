@@ -14,3 +14,14 @@ class Solution:
         for x in nums:
             prev, cur = cur, max(cur, prev + x)
         return cur
+
+
+if __name__ == "__main__":
+    s = Solution()
+    assert s.rob([2, 3, 2]) == 3
+    assert s.rob([1, 2, 3, 1]) == 4
+    assert s.rob([1, 2, 3]) == 3
+    assert s.rob([5]) == 5
+    assert s.rob([1, 2]) == 2
+    assert s.rob([200, 3, 140, 20, 10]) == 340
+    print("all tests passed")
