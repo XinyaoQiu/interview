@@ -4,7 +4,17 @@ from typing import *
 class Solution:
     # Idea: the matrix is sorted row by row, so it behaves like one sorted list.
     def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
-        for row in matrix:
-            if row and row[0] <= target <= row[-1]:
-                return target in row
+        if not matrix or not matrix[0]:
+            return False
+        m, n = len(matrix), len(matrix[0])
+        lo, hi = 0, m * n - 1
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            val = matrix[mid // n][mid % n]
+            if val == target:
+                return True
+            if val < target:
+                lo = mid + 1
+            else:
+                hi = mid - 1
         return False
