@@ -3,6 +3,8 @@ from typing import *
 
 class Solution:
     # Idea: the matrix is sorted row by row, so it behaves like one sorted list.
+    # Binary search on index in [0, m*n); row = idx // n, col = idx % n.
+    # Time: O(log(m*n)), Space: O(1).
     def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
         if not matrix or not matrix[0]:
             return False
