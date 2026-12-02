@@ -11,4 +11,9 @@ class TreeNode:
 class Solution:
     # Idea: the right side view is the last node of every level.
     def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
-        pass
+        res = []
+        level = [root]
+        while level:
+            res.append(level[-1].val)
+            level = [c for n in level for c in (n.left, n.right) if c]
+        return res
