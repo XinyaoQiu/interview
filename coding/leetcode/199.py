@@ -10,6 +10,8 @@ class TreeNode:
 
 class Solution:
     # Idea: the right side view is the last node of every level.
+    # Time O(n): every node is visited once.
+    # Space O(w): w is the maximum width of the tree (size of one level).
     def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
         if not root:
             return []
