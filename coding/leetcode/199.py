@@ -15,9 +15,9 @@ class Solution:
     def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
         if not root:
             return []
-        res = []
+        view = []
         level = [root]
         while level:
-            res.append(level[-1].val)
-            level = [c for n in level for c in (n.left, n.right) if c]
-        return res
+            view.append(level[-1].val)
+            level = [child for node in level for child in (node.left, node.right) if child]
+        return view
