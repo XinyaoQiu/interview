@@ -11,6 +11,8 @@ class TreeNode:
 class Solution:
     # Idea: the right side view is the last node of every level.
     def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
+        if not root:
+            return []
         res = []
         level = [root]
         while level:
