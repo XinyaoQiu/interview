@@ -1,5 +1,4 @@
 from typing import *
-from functools import lru_cache
 
 
 class Solution:
@@ -9,13 +8,27 @@ class Solution:
         if not matrix or not matrix[0]:
             return 0
         m, n = len(matrix), len(matrix[0])
+        dirs = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
-        @lru_cache(maxsize=None)
-        def dfs(r, c):
-            best = 1
-            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
-                if 0 <= x < m and 0 <= y < n and matrix[x][y] > matrix[r][c]:
-                    best = max(best, 1 + dfs(x, y))
-            return best
+        indeg = [[0] * n for _ in range(m)]
+        for r in range(m):
+            for c in range(n):
+                for dr, dc in dirs:
+                    x, y = r + dr, c + dc
+                    if 0 <= x < m and 0 <= y < n and matrix[x][y] < matrix[r][c]:
+                        indeg[r][c] += 1
 
-        return max(dfs(r, c) for r in range(m) for c in range(n))
+        layer = [(r, c) for r in range(m) for c in range(n) if indeg[r][c] == 0]
+        length = 0
+        while layer:
+            length += 1
+            nxt = []
+            for r, c in layer:
+                for dr, dc in dirs:
+                    x, y = r + dr, c + dc
+                    if 0 <= x < m and 0 <= y < n and matrix[x][y] > matrix[r][c]:
+                        indeg[x][y] -= 1
+                        if indeg[x][y] == 0:
+                            nxt.append((x, y))
+            layer = nxt
+        return length
