@@ -8,14 +8,17 @@ class Solution:
         if not matrix or not matrix[0]:
             return 0
         m, n = len(matrix), len(matrix[0])
-        dirs = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+        def neighbors(r, c):
+            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                if 0 <= x < m and 0 <= y < n:
+                    yield x, y
 
         indeg = [[0] * n for _ in range(m)]
         for r in range(m):
             for c in range(n):
-                for dr, dc in dirs:
-                    x, y = r + dr, c + dc
-                    if 0 <= x < m and 0 <= y < n and matrix[x][y] < matrix[r][c]:
+                for x, y in neighbors(r, c):
+                    if matrix[x][y] < matrix[r][c]:
                         indeg[r][c] += 1
 
         layer = [(r, c) for r in range(m) for c in range(n) if indeg[r][c] == 0]
@@ -24,9 +27,8 @@ class Solution:
             length += 1
             nxt = []
             for r, c in layer:
-                for dr, dc in dirs:
-                    x, y = r + dr, c + dc
-                    if 0 <= x < m and 0 <= y < n and matrix[x][y] > matrix[r][c]:
+                for x, y in neighbors(r, c):
+                    if matrix[x][y] > matrix[r][c]:
                         indeg[x][y] -= 1
                         if indeg[x][y] == 0:
                             nxt.append((x, y))
