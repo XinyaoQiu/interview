@@ -7,30 +7,30 @@ class Solution:
     def longestIncreasingPath(self, matrix: List[List[int]]) -> int:
         if not matrix or not matrix[0]:
             return 0
-        m, n = len(matrix), len(matrix[0])
+        rows, cols = len(matrix), len(matrix[0])
 
         def neighbors(r, c):
             for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
-                if 0 <= x < m and 0 <= y < n:
+                if 0 <= x < rows and 0 <= y < cols:
                     yield x, y
 
-        indeg = [[0] * n for _ in range(m)]
-        for r in range(m):
-            for c in range(n):
+        smaller_count = [[0] * cols for _ in range(rows)]
+        for r in range(rows):
+            for c in range(cols):
                 for x, y in neighbors(r, c):
                     if matrix[x][y] < matrix[r][c]:
-                        indeg[r][c] += 1
+                        smaller_count[r][c] += 1
 
-        layer = [(r, c) for r in range(m) for c in range(n) if indeg[r][c] == 0]
+        layer = [(r, c) for r in range(rows) for c in range(cols) if smaller_count[r][c] == 0]
         length = 0
         while layer:
             length += 1
-            nxt = []
+            next_layer = []
             for r, c in layer:
                 for x, y in neighbors(r, c):
                     if matrix[x][y] > matrix[r][c]:
-                        indeg[x][y] -= 1
-                        if indeg[x][y] == 0:
-                            nxt.append((x, y))
-            layer = nxt
+                        smaller_count[x][y] -= 1
+                        if smaller_count[x][y] == 0:
+                            next_layer.append((x, y))
+            layer = next_layer
         return length
