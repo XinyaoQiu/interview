@@ -4,6 +4,11 @@ from typing import *
 class Solution:
     # Idea: find the longest path of strictly increasing values,
     # moving up, down, left or right from cell to cell.
+    # Approach: treat each move to a larger neighbor as an edge of a DAG.
+    # Start from cells with no smaller neighbor and peel the graph layer
+    # by layer; the number of layers is the longest path length.
+    # Time O(rows * cols): each cell and its 4 edges are processed once.
+    # Space O(rows * cols): for the counts and the current layer.
     def longestIncreasingPath(self, matrix: List[List[int]]) -> int:
         if not matrix or not matrix[0]:
             return 0
