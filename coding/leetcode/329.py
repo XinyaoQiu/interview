@@ -5,6 +5,8 @@ class Solution:
     # Idea: find the longest path of strictly increasing values,
     # moving up, down, left or right from cell to cell.
     def longestIncreasingPath(self, matrix: List[List[int]]) -> int:
+        if not matrix or not matrix[0]:
+            return 0
         m, n = len(matrix), len(matrix[0])
 
         def dfs(r, c):
