@@ -46,4 +46,11 @@ if __name__ == "__main__":
     assert s.longestIncreasingPath([[9, 9, 4], [6, 6, 8], [2, 1, 1]]) == 4
     assert s.longestIncreasingPath([[3, 4, 5], [3, 2, 6], [2, 2, 1]]) == 4
     assert s.longestIncreasingPath([[1]]) == 1
+    assert s.longestIncreasingPath([]) == 0
+    assert s.longestIncreasingPath([[7, 7], [7, 7]]) == 1
+    assert s.longestIncreasingPath([[1, 2, 3, 4]]) == 4
+    assert s.longestIncreasingPath([[4], [3], [2], [1]]) == 4
+    # Snake-shaped 200 x 200 grid: one path through every cell.
+    snake = [[r * 200 + (c if r % 2 == 0 else 199 - c) for c in range(200)] for r in range(200)]
+    assert s.longestIncreasingPath(snake) == 40000
     print("all tests passed")
