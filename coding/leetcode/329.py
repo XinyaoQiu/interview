@@ -1,4 +1,5 @@
 from typing import *
+from functools import lru_cache
 
 
 class Solution:
@@ -9,6 +10,7 @@ class Solution:
             return 0
         m, n = len(matrix), len(matrix[0])
 
+        @lru_cache(maxsize=None)
         def dfs(r, c):
             best = 1
             for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
