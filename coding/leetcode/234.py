@@ -48,3 +48,18 @@ class Solution:
             left = left.next
             right = right.next
         return True
+
+
+def build(values: List[int]) -> Optional[ListNode]:
+    dummy = ListNode()
+    node = dummy
+    for value in values:
+        node.next = ListNode(value)
+        node = node.next
+    return dummy.next
+
+
+if __name__ == "__main__":
+    solution = Solution()
+    assert solution.isPalindrome(build([1, 2, 2, 1])) is True
+    assert solution.isPalindrome(build([1, 2])) is False
