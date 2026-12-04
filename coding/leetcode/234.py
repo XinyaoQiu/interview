@@ -10,6 +10,14 @@ class ListNode:
 class Solution:
     # Idea: a list is a palindrome if its values read the same
     # from the front and from the back.
+    #
+    # Approach: find the middle with slow/fast pointers, reverse the
+    # second half, compare it with the first half, then reverse it back.
+    # For odd lengths the middle node belongs to the second half and
+    # ends up being compared with itself.
+    #
+    # Time: O(n)
+    # Space: O(1)
     def isPalindrome(self, head: Optional[ListNode]) -> bool:
         middle = self._findMiddle(head)
         tail = self._reverse(middle)
