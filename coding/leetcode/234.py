@@ -63,3 +63,19 @@ if __name__ == "__main__":
     solution = Solution()
     assert solution.isPalindrome(build([1, 2, 2, 1])) is True
     assert solution.isPalindrome(build([1, 2])) is False
+    assert solution.isPalindrome(build([7])) is True
+    assert solution.isPalindrome(build([1, 2, 1])) is True
+    assert solution.isPalindrome(build([1, 2, 3])) is False
+    assert solution.isPalindrome(build([1, 2, 3, 1])) is False
+
+    # the input list must be left unchanged
+    for values in ([1, 2, 3, 2, 1], [1, 2, 3, 4]):
+        head = build(values)
+        solution.isPalindrome(head)
+        seen = []
+        while head:
+            seen.append(head.val)
+            head = head.next
+        assert seen == values
+
+    print("all tests passed")
