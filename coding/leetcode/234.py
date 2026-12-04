@@ -11,9 +11,22 @@ class Solution:
     # Idea: a list is a palindrome if its values read the same
     # from the front and from the back.
     def isPalindrome(self, head: Optional[ListNode]) -> bool:
-        values = []
-        node = head
-        while node:
-            values.append(node.val)
-            node = node.next
-        return values == values[::-1]
+        slow = fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+
+        prev = None
+        while slow:
+            nxt = slow.next
+            slow.next = prev
+            prev = slow
+            slow = nxt
+
+        left, right = head, prev
+        while right:
+            if left.val != right.val:
+                return False
+            left = left.next
+            right = right.next
+        return True
