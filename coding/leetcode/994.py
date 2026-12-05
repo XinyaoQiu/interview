@@ -4,6 +4,14 @@ from collections import deque
 class Solution:
     # Rot spreads one step per minute from every rotten orange at once.
     # Find the minute at which the last fresh orange turns rotten.
+    #
+    # Approach: multi-source BFS. All initially rotten oranges start in the
+    # queue, and each BFS level corresponds to one minute. Counting fresh
+    # oranges lets us stop early and detect unreachable ones.
+    # The input grid is copied so the caller's data is not modified.
+    #
+    # Time:  O(m * n), each cell is enqueued at most once.
+    # Space: O(m * n) for the board copy and the queue.
     def orangesRotting(self, grid: List[List[int]]) -> int:
         rows, cols = len(grid), len(grid[0])
         board = [row[:] for row in grid]
