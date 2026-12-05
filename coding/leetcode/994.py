@@ -35,3 +35,23 @@ class Solution:
                         queue.append((nr, nc))
             minutes += 1
         return -1 if fresh else minutes
+
+
+if __name__ == "__main__":
+    solution = Solution()
+    cases = [
+        ([[2, 1, 1], [1, 1, 0], [0, 1, 1]], 4),
+        ([[2, 1, 1], [0, 1, 1], [1, 0, 1]], -1),
+        ([[0, 2]], 0),
+        ([[0]], 0),
+        ([[1]], -1),
+        ([[2, 2], [2, 2]], 0),
+        ([[2, 1, 1, 1, 2]], 2),
+        ([[2], [1], [1], [1]], 3),
+    ]
+    for grid, expected in cases:
+        original = [row[:] for row in grid]
+        result = solution.orangesRotting(grid)
+        assert result == expected, (original, result, expected)
+        assert grid == original
+    print("all tests passed")
