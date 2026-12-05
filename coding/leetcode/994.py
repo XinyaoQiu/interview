@@ -1,4 +1,5 @@
 from typing import *
+from collections import deque
 
 class Solution:
     # Rot spreads one step per minute from every rotten orange at once.
@@ -6,22 +7,23 @@ class Solution:
     def orangesRotting(self, grid: List[List[int]]) -> int:
         rows, cols = len(grid), len(grid[0])
         board = [row[:] for row in grid]
+        queue = deque()
+        fresh = 0
+        for r in range(rows):
+            for c in range(cols):
+                if board[r][c] == 2:
+                    queue.append((r, c))
+                elif board[r][c] == 1:
+                    fresh += 1
+
         minutes = 0
-        while True:
-            to_rot = []
-            for r in range(rows):
-                for c in range(cols):
-                    if board[r][c] != 1:
-                        continue
-                    for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
-                        if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] == 2:
-                            to_rot.append((r, c))
-                            break
-            if not to_rot:
-                break
-            for r, c in to_rot:
-                board[r][c] = 2
+        while queue and fresh:
+            for _ in range(len(queue)):
+                r, c = queue.popleft()
+                for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                    if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] == 1:
+                        board[nr][nc] = 2
+                        fresh -= 1
+                        queue.append((nr, nc))
             minutes += 1
-        if any(1 in row for row in board):
-            return -1
-        return minutes
+        return -1 if fresh else minutes
