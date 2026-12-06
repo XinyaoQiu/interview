@@ -10,4 +10,14 @@ class ListNode:
 class Solution:
     # Idea: two lists share a common tail; find the first shared node.
     def getIntersectionNode(self, headA: ListNode, headB: ListNode) -> Optional[ListNode]:
-        pass
+        seen = set()
+        node = headA
+        while node:
+            seen.add(node)
+            node = node.next
+        node = headB
+        while node:
+            if node in seen:
+                return node
+            node = node.next
+        return None
