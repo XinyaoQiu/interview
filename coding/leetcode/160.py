@@ -12,14 +12,8 @@ class Solution:
     def getIntersectionNode(self, headA: ListNode, headB: ListNode) -> Optional[ListNode]:
         if not headA or not headB:
             return None
-        seen = set()
-        node = headA
-        while node:
-            seen.add(node)
-            node = node.next
-        node = headB
-        while node:
-            if node in seen:
-                return node
-            node = node.next
-        return None
+        a, b = headA, headB
+        while a is not b:
+            a = a.next if a else headB
+            b = b.next if b else headA
+        return a
