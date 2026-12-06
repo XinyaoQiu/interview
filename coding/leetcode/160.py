@@ -20,3 +20,29 @@ class Solution:
             a = a.next if a else headB
             b = b.next if b else headA
         return a
+
+
+if __name__ == "__main__":
+    def build(vals, tail=None):
+        head = tail
+        for v in reversed(vals):
+            n = ListNode(v)
+            n.next = head
+            head = n
+        return head
+
+    s = Solution()
+    common = build([8, 4, 5])
+    a = build([4, 1], common)
+    b = build([5, 6, 1], common)
+    assert s.getIntersectionNode(a, b) is common
+
+    common = build([2, 4])
+    assert s.getIntersectionNode(build([1, 9, 1], common), build([3], common)) is common
+
+    assert s.getIntersectionNode(build([2, 6, 4]), build([1, 5])) is None
+    assert s.getIntersectionNode(None, build([1])) is None
+    assert s.getIntersectionNode(None, None) is None
+    n = build([1])
+    assert s.getIntersectionNode(n, n) is n
+    print("all tests passed")
