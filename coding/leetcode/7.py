@@ -24,3 +24,24 @@ class Solution:
         if reversed_value < INT_MIN or reversed_value > INT_MAX:
             return 0
         return reversed_value
+
+
+if __name__ == "__main__":
+    s = Solution()
+    tests = [
+        (123, 321),
+        (-123, -321),
+        (120, 21),
+        (0, 0),
+        (5, 5),
+        (-10, -1),
+        (1534236469, 0),
+        (-2147483648, 0),
+        (2147483647, 0),
+        (1463847412, 2147483641),
+        (-1463847412, -2147483641),
+    ]
+    for given, expected in tests:
+        got = s.reverse(given)
+        assert got == expected, (given, got, expected)
+    print("all tests passed")
