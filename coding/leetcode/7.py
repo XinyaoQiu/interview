@@ -6,4 +6,7 @@ from typing import *
 
 class Solution:
     def reverse(self, x: int) -> int:
-        pass
+        # first working version: reverse the string form of the number
+        sign = -1 if x < 0 else 1
+        s = str(abs(x))
+        return sign * int(s[::-1])
