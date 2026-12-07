@@ -6,11 +6,16 @@ from typing import *
 
 class Solution:
     def reverse(self, x: int) -> int:
-        # first working version: reverse the string form of the number
+        # pop digits off x and push them onto res, no string conversion
+        INT_MAX = 2 ** 31 - 1
+        INT_MIN = -(2 ** 31)
         sign = -1 if x < 0 else 1
-        s = str(abs(x))
-        res = sign * int(s[::-1])
-        # handle 32-bit overflow
-        if res < -(2 ** 31) or res > 2 ** 31 - 1:
+        x = abs(x)
+        res = 0
+        while x:
+            x, digit = divmod(x, 10)
+            res = res * 10 + digit
+        res *= sign
+        if res < INT_MIN or res > INT_MAX:
             return 0
         return res
