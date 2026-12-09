@@ -32,17 +32,17 @@ The benefit would be fewer Redis operations and no gap between saving the state 
 
 ### Main story 2 — Anti-abuse middleware
 
-I built a distributed rate limiter for our video upload system. The goal was to reduce abusive uploads without disrupting legitimate creators. The challenge was keeping limits consistent across Server instances while supporting different policies for users, IP addresses, and Premium users.
+I built a distributed rate limiter for our video upload system. Since uploads earned cashback, some users ran scripts across multiple accounts to farm it. The goal was to cap that abuse without disrupting legitimate creators. The challenge was keeping limits consistent across Server instances while supporting different policies for users, IP addresses, and Premium users.
 
-I used Redis Cluster to share rate-limit state across the Server instances. For the sliding-window algorithm, I used Redis sorted sets to store request events ordered by timestamp. The base policy allowed 40 upload requests per user within a rolling 24-hour window. When evaluating a request, the limiter removed entries outside the window and checked the remaining count to determine whether the user had reached the limit.
+I used Redis Cluster to share rate-limit state across the Server instances. For the sliding-window algorithm, I used Redis sorted sets to store request events ordered by timestamp. The base policy allowed 40 upload requests per user within a rolling 24-hour window, set near the long tail of the historical upload distribution. When evaluating a request, the limiter removed entries outside the window and checked the remaining count to determine whether the user had reached the limit.
 
 I chose a sliding-window log because we needed to enforce an exact upload quota over any rolling 24-hour period. I accepted the additional memory cost of storing individual request timestamps to get that precision.
 
-I used Apollo to control configurable rules, like premium users, ip, api key, etc. And High frequency wasn't always abuse: legitimate users could batch-upload, share an IP, or retry on poor connections. I ran the limiter in shadow mode, which means it logs decisions without blocking requests, and I checked downstream signals to tune the rules until the false-positive rate was low.
+I used Apollo to configure the rules: limits per user and per IP, with tiers like Premium choosing a higher user limit. But high frequency wasn't always abuse, so I ran the limiter in shadow mode, which logs decisions without blocking requests, and compared them with our team's anti-abuse model. If the model also flagged the user, the block was correct. If not, it was a false positive. The limit of 40 held up, but false positives clustered in two groups: heavy creators who batch-uploaded, and users behind a shared IP. So I added high- and low-trust user tiers based on the model score, and split IPs into three tiers using an ipinfo-based score.
 
-After enabling enforcement, clients exceeding their quota received HTTP 429 with `Retry-After`. Some malicious clients were added into a blacklist after review and received 429 without that header. I also chose a fail-open policy. If the limiter’s Redis dependency was unavailable, requests could continue through the upload pipeline.
+After enabling enforcement, clients exceeding their quota received HTTP 429 with Retry-After. Some malicious clients were added into a blacklist after review and received 429 without that header. I also chose a fail-open policy. If the limiter's Redis dependency was unavailable, requests could continue through the upload pipeline.
 
-Finally, the rate limiter could support 1.5M daily requests, and blocked 14.8% of malicious traffic. The false-positive rate was as low as 0.14%. The overall upload completion increased by 22.3%.
+Finally, the rate limiter handled 1.5M+ daily requests and blocked 14.8% of them, and only 0.14% of blocked requests came from users the model judged legitimate. Together with moving upload status to the server side, overall upload completion increased by 22.3%.
 
 
 ## Ownership
