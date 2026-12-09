@@ -1,5 +1,8 @@
 from typing import *
 
+# Problem: given n, return an array where ans[i] is the number of 1s in the
+# binary representation of i for 0 <= i <= n.
+#
 # Idea: bits(i) = bits(i >> 1) + (i & 1), reuse the answer already computed
 # for i >> 1 instead of recounting every bit.
 
