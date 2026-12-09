@@ -15,3 +15,13 @@ def getSizeOfLastChar(data):
 
 print(getSizeOfLastChar([1, 200, 200, 126]))
 print(getSizeOfLastChar([1, 3, 200, 200, 200, 200]))
+
+"""
+A: 0-127, B: 128-255
+three cases: A, BA, BB
+if last number is B, return 2
+ABABABBBBA -> 4 -> return 1
+ABBBBBA -> 5 -> return 2
+AAAAAA -> 0 -> return 1
+BBBBBA -> 5 -> return 2
+"""
