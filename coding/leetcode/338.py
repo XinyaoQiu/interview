@@ -20,4 +20,7 @@ if __name__ == "__main__":
     sol = Solution()
     assert sol.countBits(2) == [0, 1, 1]
     assert sol.countBits(5) == [0, 1, 1, 2, 1, 2]
+    assert sol.countBits(0) == [0]
+    assert sol.countBits(1) == [0, 1]
+    assert sol.countBits(-1) == []
     print("all tests passed")
