@@ -3,6 +3,9 @@ from typing import *
 # Idea: bits(i) = bits(i >> 1) + (i & 1), reuse the answer already computed
 # for i >> 1 instead of recounting every bit.
 
+# Time: O(n), each value is computed in O(1) from a smaller one.
+# Space: O(n) for the output array (no extra space besides it).
+
 class Solution:
     def countBits(self, n: int) -> List[int]:
         if n < 0:
