@@ -23,4 +23,7 @@ if __name__ == "__main__":
     assert sol.countBits(0) == [0]
     assert sol.countBits(1) == [0, 1]
     assert sol.countBits(-1) == []
+    n = 1000
+    expected = [bin(i).count("1") for i in range(n + 1)]
+    assert sol.countBits(n) == expected
     print("all tests passed")
