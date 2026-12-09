@@ -4,6 +4,8 @@ from typing import *
 
 class Solution:
     def countBits(self, n: int) -> List[int]:
+        if n < 0:
+            return []
         res = []
         for i in range(n + 1):
             count = 0
