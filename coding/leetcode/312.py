@@ -16,3 +16,36 @@ class Solution:
                     total = dp[left][last] + coins + dp[last][right]
                     dp[left][right] = max(dp[left][right], total)
         return dp[0][n - 1]
+
+# Time: O(n^3), where n is the number of balloons.
+# Space: O(n^2) for the dp table.
+
+
+if __name__ == "__main__":
+    s = Solution()
+    assert s.maxCoins([3, 1, 5, 8]) == 167
+    assert s.maxCoins([1, 5]) == 10
+    assert s.maxCoins([7]) == 7
+    assert s.maxCoins([]) == 0
+    assert s.maxCoins([0, 0]) == 0
+
+    # Cross-check against trying every bursting order.
+    from itertools import permutations
+
+    def brute(nums):
+        best = 0
+        for order in permutations(range(len(nums))):
+            alive = list(range(len(nums)))
+            total = 0
+            for i in order:
+                pos = alive.index(i)
+                left = nums[alive[pos - 1]] if pos > 0 else 1
+                right = nums[alive[pos + 1]] if pos + 1 < len(alive) else 1
+                total += left * nums[i] * right
+                alive.pop(pos)
+            best = max(best, total)
+        return best
+
+    for nums in ([2, 4, 3], [9, 76, 64, 21], [5, 0, 6, 1, 8]):
+        assert s.maxCoins(nums) == brute(nums)
+    print("All tests passed")
