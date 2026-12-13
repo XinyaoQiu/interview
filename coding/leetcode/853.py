@@ -5,11 +5,13 @@ from typing import *
 # driving freely, it would reach the target no later than the car ahead.
 class Solution:
     def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:
-        cars = list(zip(position, speed))
         fleets = 0
-        for pos, spd in cars:
+        slowest = 0.0
+        # Visit cars from closest to the target to farthest.
+        for pos, spd in sorted(zip(position, speed), reverse=True):
             time = (target - pos) / spd
-            # A car leads a fleet only if every car ahead arrives strictly sooner.
-            if all((target - p) / s < time for p, s in cars if p > pos):
+            # Arriving later than every fleet ahead means it cannot catch up.
+            if time > slowest:
                 fleets += 1
+                slowest = time
         return fleets
