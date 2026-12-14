@@ -19,3 +19,22 @@ class Solution:
                 count[s[left]] -= 1
                 left += 1
         return len(s) - left
+
+
+if __name__ == "__main__":
+    solution = Solution()
+    cases = [
+        ("ABAB", 2, 4),
+        ("AABABBA", 1, 4),
+        ("A", 0, 1),
+        ("AAAA", 0, 4),
+        ("ABCDE", 0, 1),
+        ("ABCDE", 1, 2),
+        ("ABBB", 2, 4),
+        ("AAABBC", 0, 3),
+        ("ABC", 3, 3),
+    ]
+    for s, k, expected in cases:
+        result = solution.characterReplacement(s, k)
+        assert result == expected, (s, k, result, expected)
+    print("all tests passed")
