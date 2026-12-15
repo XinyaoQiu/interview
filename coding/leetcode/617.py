@@ -11,6 +11,7 @@ class TreeNode:
 class Solution:
     # Idea: walk both trees together; overlapping nodes get their values summed.
     def mergeTrees(self, root1: Optional[TreeNode], root2: Optional[TreeNode]) -> Optional[TreeNode]:
+        # If one side is empty, the other subtree can be reused as is.
         if root1 is None:
             return root2
         if root2 is None:
