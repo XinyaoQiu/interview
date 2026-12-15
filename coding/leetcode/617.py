@@ -9,6 +9,7 @@ class TreeNode:
 
 
 class Solution:
+    # Time: O(min(n, m)) nodes visited. Space: O(min(h1, h2)) recursion stack.
     # Idea: walk both trees together; overlapping nodes get their values summed.
     def mergeTrees(self, root1: Optional[TreeNode], root2: Optional[TreeNode]) -> Optional[TreeNode]:
         # If one side is empty, the other subtree can be reused as is.
