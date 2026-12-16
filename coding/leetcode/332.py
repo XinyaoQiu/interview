@@ -6,24 +6,16 @@ class Solution:
     # edge exactly once, choosing the lexically smallest one.
     def findItinerary(self, tickets: List[List[str]]) -> List[str]:
         graph = {}
-        for src, dst in sorted(tickets):
+        # Reverse order so that pop() returns the smallest destination.
+        for src, dst in sorted(tickets, reverse=True):
             graph.setdefault(src, []).append(dst)
 
-        route = ["JFK"]
+        route = []
 
-        def backtrack() -> bool:
-            if len(route) == len(tickets) + 1:
-                return True
-            options = graph.get(route[-1], [])
-            for i in range(len(options)):
-                # Take the ticket, and put it back if it leads to a dead end.
-                dst = options.pop(i)
-                route.append(dst)
-                if backtrack():
-                    return True
-                route.pop()
-                options.insert(i, dst)
-            return False
+        def visit(airport: str) -> None:
+            while graph.get(airport):
+                visit(graph[airport].pop())
+            route.append(airport)
 
-        backtrack()
-        return route
+        visit("JFK")
+        return route[::-1]
