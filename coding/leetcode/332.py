@@ -23,3 +23,29 @@ class Solution:
 
         visit("JFK")
         return route[::-1]
+
+
+if __name__ == "__main__":
+    s = Solution()
+    cases = [
+        (
+            [["MUC", "LHR"], ["JFK", "MUC"], ["SFO", "SJC"], ["LHR", "SFO"]],
+            ["JFK", "MUC", "LHR", "SFO", "SJC"],
+        ),
+        (
+            [["JFK", "SFO"], ["JFK", "ATL"], ["SFO", "ATL"], ["ATL", "JFK"], ["ATL", "SFO"]],
+            ["JFK", "ATL", "JFK", "SFO", "ATL", "SFO"],
+        ),
+        # The smallest first choice is a dead end and must be flown last.
+        ([["JFK", "KUL"], ["JFK", "NRT"], ["NRT", "JFK"]], ["JFK", "NRT", "JFK", "KUL"]),
+        # Duplicate tickets must each be used.
+        (
+            [["JFK", "ATL"], ["ATL", "JFK"], ["JFK", "ATL"]],
+            ["JFK", "ATL", "JFK", "ATL"],
+        ),
+        ([["JFK", "AAA"]], ["JFK", "AAA"]),
+    ]
+    for tickets, want in cases:
+        got = s.findItinerary(tickets)
+        assert got == want, (tickets, got, want)
+    print("all tests passed")
