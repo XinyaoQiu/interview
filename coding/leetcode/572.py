@@ -9,6 +9,12 @@ class TreeNode:
 
 
 class Solution:
+    # Approach: a preorder serialization that records null children describes
+    # a tree uniquely, and every subtree is one contiguous block of it. So
+    # subRoot is a subtree of root exactly when its string occurs in root's.
+    # Time O(m + n), space O(m + n), for m nodes in root and n in subRoot
+    # (values have bounded length).
+    #
     # Return True if some node of root starts a tree identical to subRoot,
     # matching both structure and values all the way down to the leaves.
     def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:
