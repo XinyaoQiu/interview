@@ -64,3 +64,24 @@ class Solution:
             stack.append(node.right)
             stack.append(node.left)
         return "".join(parts)
+
+
+def build(values: List[Optional[int]]) -> Optional[TreeNode]:
+    # Level-order list in LeetCode format, None marks a missing child.
+    if not values:
+        return None
+    nodes = [None if v is None else TreeNode(v) for v in values]
+    children = iter(nodes[1:])
+    for node in nodes:
+        if node:
+            node.left = next(children, None)
+            node.right = next(children, None)
+    return nodes[0]
+
+
+if __name__ == "__main__":
+    solution = Solution()
+    assert solution.isSubtree(build([3, 4, 5, 1, 2]), build([4, 1, 2]))
+    assert not solution.isSubtree(
+        build([3, 4, 5, 1, 2, None, None, None, None, 0]), build([4, 1, 2]))
+    print("all tests passed")
