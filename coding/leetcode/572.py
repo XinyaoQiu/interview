@@ -38,9 +38,18 @@ class Solution:
                 return True
         return False
 
-    def serialize(self, node: Optional[TreeNode]) -> str:
+    def serialize(self, root: Optional[TreeNode]) -> str:
         # Preorder with null markers. The leading comma on each value stops
         # a value such as 2 from matching the tail of 12.
-        if not node:
-            return ",#"
-        return f",{node.val}" + self.serialize(node.left) + self.serialize(node.right)
+        # An explicit stack avoids hitting the recursion limit on deep trees.
+        parts = []
+        stack = [root]
+        while stack:
+            node = stack.pop()
+            if not node:
+                parts.append(",#")
+                continue
+            parts.append(f",{node.val}")
+            stack.append(node.right)
+            stack.append(node.left)
+        return "".join(parts)
