@@ -15,7 +15,28 @@ class Solution:
         # An empty tree is a subtree of any tree, including an empty one.
         if not subRoot:
             return True
-        return self.serialize(subRoot) in self.serialize(root)
+        return self.contains(self.serialize(root), self.serialize(subRoot))
+
+    def contains(self, text: str, pattern: str) -> bool:
+        # KMP: fail[i] is the length of the longest proper prefix of
+        # pattern[:i + 1] that is also its suffix.
+        fail = [0] * len(pattern)
+        k = 0
+        for i in range(1, len(pattern)):
+            while k and pattern[i] != pattern[k]:
+                k = fail[k - 1]
+            if pattern[i] == pattern[k]:
+                k += 1
+            fail[i] = k
+        k = 0
+        for ch in text:
+            while k and ch != pattern[k]:
+                k = fail[k - 1]
+            if ch == pattern[k]:
+                k += 1
+            if k == len(pattern):
+                return True
+        return False
 
     def serialize(self, node: Optional[TreeNode]) -> str:
         # Preorder with null markers. The leading comma on each value stops
