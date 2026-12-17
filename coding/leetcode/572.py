@@ -15,15 +15,11 @@ class Solution:
         # An empty tree is a subtree of any tree, including an empty one.
         if not subRoot:
             return True
-        if not root:
-            return False
-        if self.isSameTree(root, subRoot):
-            return True
-        return self.isSubtree(root.left, subRoot) or self.isSubtree(root.right, subRoot)
+        return self.serialize(subRoot) in self.serialize(root)
 
-    def isSameTree(self, a: Optional[TreeNode], b: Optional[TreeNode]) -> bool:
-        if not a or not b:
-            return a is b
-        return (a.val == b.val
-                and self.isSameTree(a.left, b.left)
-                and self.isSameTree(a.right, b.right))
+    def serialize(self, node: Optional[TreeNode]) -> str:
+        # Preorder with null markers. The leading comma on each value stops
+        # a value such as 2 from matching the tail of 12.
+        if not node:
+            return ",#"
+        return f",{node.val}" + self.serialize(node.left) + self.serialize(node.right)
