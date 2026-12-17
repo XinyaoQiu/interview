@@ -24,25 +24,30 @@ class Solution:
         return self.contains(self.serialize(root), self.serialize(subRoot))
 
     def contains(self, text: str, pattern: str) -> bool:
-        # KMP: fail[i] is the length of the longest proper prefix of
-        # pattern[:i + 1] that is also its suffix.
-        fail = [0] * len(pattern)
-        k = 0
-        for i in range(1, len(pattern)):
-            while k and pattern[i] != pattern[k]:
-                k = fail[k - 1]
-            if pattern[i] == pattern[k]:
-                k += 1
-            fail[i] = k
-        k = 0
+        # KMP string search.
+        fail = self.prefixFunction(pattern)
+        matched = 0
         for ch in text:
-            while k and ch != pattern[k]:
-                k = fail[k - 1]
-            if ch == pattern[k]:
-                k += 1
-            if k == len(pattern):
+            while matched and ch != pattern[matched]:
+                matched = fail[matched - 1]
+            if ch == pattern[matched]:
+                matched += 1
+            if matched == len(pattern):
                 return True
         return False
+
+    def prefixFunction(self, pattern: str) -> List[int]:
+        # fail[i] is the length of the longest proper prefix of
+        # pattern[:i + 1] that is also its suffix.
+        fail = [0] * len(pattern)
+        length = 0
+        for i in range(1, len(pattern)):
+            while length and pattern[i] != pattern[length]:
+                length = fail[length - 1]
+            if pattern[i] == pattern[length]:
+                length += 1
+            fail[i] = length
+        return fail
 
     def serialize(self, root: Optional[TreeNode]) -> str:
         # Preorder with null markers. The leading comma on each value stops
