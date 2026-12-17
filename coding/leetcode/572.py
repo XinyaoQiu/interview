@@ -12,6 +12,9 @@ class Solution:
     # Return True if some node of root starts a tree identical to subRoot,
     # matching both structure and values all the way down to the leaves.
     def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:
+        # An empty tree is a subtree of any tree, including an empty one.
+        if not subRoot:
+            return True
         if not root:
             return False
         if self.isSameTree(root, subRoot):
