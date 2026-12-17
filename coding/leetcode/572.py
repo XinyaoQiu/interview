@@ -84,4 +84,20 @@ if __name__ == "__main__":
     assert solution.isSubtree(build([3, 4, 5, 1, 2]), build([4, 1, 2]))
     assert not solution.isSubtree(
         build([3, 4, 5, 1, 2, None, None, None, None, 0]), build([4, 1, 2]))
+    # Values that share digits must not match each other.
+    assert not solution.isSubtree(build([12]), build([2]))
+    # Negative values.
+    assert solution.isSubtree(build([1, -2, 3]), build([-2]))
+    assert not solution.isSubtree(build([-2]), build([2]))
+    # Same values but different shape.
+    assert not solution.isSubtree(build([1, 2]), build([1, None, 2]))
+    # Whole tree, and empty inputs.
+    assert solution.isSubtree(build([1, 2, 3]), build([1, 2, 3]))
+    assert solution.isSubtree(build([1]), build([]))
+    assert not solution.isSubtree(build([]), build([1]))
+    # Deep chain that would overflow a recursive traversal.
+    chain = None
+    for _ in range(5000):
+        chain = TreeNode(1, chain)
+    assert solution.isSubtree(chain, TreeNode(1, TreeNode(1)))
     print("all tests passed")
