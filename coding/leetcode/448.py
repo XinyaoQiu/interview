@@ -11,3 +11,22 @@ class Solution:
             if nums[idx] > 0:
                 nums[idx] = -nums[idx]
         return [i + 1 for i, v in enumerate(nums) if v > 0]
+
+    # Time: O(n) - one pass to mark, one pass to collect.
+    # Space: O(1) extra (output list excluded); input is modified in place.
+
+
+if __name__ == "__main__":
+    s = Solution()
+    cases = [
+        ([4, 3, 2, 7, 8, 2, 3, 1], [5, 6]),
+        ([1, 1], [2]),
+        ([1], []),
+        ([2, 2], [1]),
+        ([1, 2, 3, 4], []),
+        ([5, 5, 5, 5, 5], [1, 2, 3, 4]),
+    ]
+    for nums, expected in cases:
+        got = s.findDisappearedNumbers(list(nums))
+        assert got == expected, (nums, got, expected)
+    print("all tests passed")
