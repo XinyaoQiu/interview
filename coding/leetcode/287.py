@@ -10,7 +10,8 @@ class Solution:
         # is never pointed to, and the duplicate is where the cycle starts.
         # Phase 1: tortoise moves 1 step, hare moves 2 steps until they meet
         # inside the cycle.
-        slow = fast = nums[0]
+        slow = nums[0]
+        fast = nums[0]
         while True:
             slow = nums[slow]
             fast = nums[nums[fast]]
@@ -22,4 +23,5 @@ class Solution:
         while slow != fast:
             slow = nums[slow]
             fast = nums[fast]
-        return slow
+        duplicate = slow
+        return duplicate
