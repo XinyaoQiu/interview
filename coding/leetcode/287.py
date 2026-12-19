@@ -33,3 +33,18 @@ if __name__ == "__main__":
     assert sol.findDuplicate([3, 1, 3, 4, 2]) == 3
     assert sol.findDuplicate([3, 3, 3, 3, 3]) == 3
     print("all tests passed")
+    # Smallest input and duplicates at the ends of the value range.
+    assert sol.findDuplicate([1, 1]) == 1
+    assert sol.findDuplicate([1, 1, 2]) == 1
+    assert sol.findDuplicate([2, 2, 2, 2, 2]) == 2
+
+    # Compare with the hash set approach on random inputs.
+    import random
+
+    for _ in range(500):
+        n = random.randint(1, 30)
+        dup = random.randint(1, n)
+        arr = list(range(1, n + 1)) + [dup]
+        random.shuffle(arr)
+        assert sol.findDuplicate(arr) == dup
+    print("edge and random tests passed")
