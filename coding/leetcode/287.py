@@ -25,3 +25,11 @@ class Solution:
             fast = nums[fast]
         duplicate = slow
         return duplicate
+
+
+if __name__ == "__main__":
+    sol = Solution()
+    assert sol.findDuplicate([1, 3, 4, 2, 2]) == 2
+    assert sol.findDuplicate([3, 1, 3, 4, 2]) == 3
+    assert sol.findDuplicate([3, 3, 3, 3, 3]) == 3
+    print("all tests passed")
