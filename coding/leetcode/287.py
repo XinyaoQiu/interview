@@ -5,10 +5,16 @@ from typing import *
 # value repeats. Find it without modifying the array.
 class Solution:
     def findDuplicate(self, nums: List[int]) -> int:
-        # Remember every value seen so far; the first repeat is the answer.
-        seen = set()
-        for x in nums:
-            if x in seen:
-                return x
-            seen.add(x)
-        return -1
+        # Treat i -> nums[i] as a linked list. Values are in [1, n], so index 0
+        # is never pointed to, and the duplicate is where the cycle starts.
+        slow = fast = nums[0]
+        while True:
+            slow = nums[slow]
+            fast = nums[nums[fast]]
+            if slow == fast:
+                break
+        slow = nums[0]
+        while slow != fast:
+            slow = nums[slow]
+            fast = nums[fast]
+        return slow
