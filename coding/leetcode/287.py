@@ -3,6 +3,7 @@ from typing import *
 
 # Find the Duplicate Number: array of n + 1 integers in [1, n], exactly one
 # value repeats. Find it without modifying the array.
+# Time: O(n), Space: O(1), and the input array is not modified.
 class Solution:
     def findDuplicate(self, nums: List[int]) -> int:
         # Treat i -> nums[i] as a linked list. Values are in [1, n], so index 0
