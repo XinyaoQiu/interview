@@ -7,12 +7,16 @@ class Solution:
     def findDuplicate(self, nums: List[int]) -> int:
         # Treat i -> nums[i] as a linked list. Values are in [1, n], so index 0
         # is never pointed to, and the duplicate is where the cycle starts.
+        # Phase 1: tortoise moves 1 step, hare moves 2 steps until they meet
+        # inside the cycle.
         slow = fast = nums[0]
         while True:
             slow = nums[slow]
             fast = nums[nums[fast]]
             if slow == fast:
                 break
+        # Phase 2: restart one pointer from the head; moving both 1 step at a
+        # time, they meet at the cycle entrance, which is the duplicate.
         slow = nums[0]
         while slow != fast:
             slow = nums[slow]
