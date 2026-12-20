@@ -10,7 +10,7 @@ class Solution:
         k = 0
         for ch in s:
             if ch.isdigit():
-                k = int(ch)
+                k = k * 10 + int(ch)
             elif ch == "[":
                 stack.append((cur, k))
                 cur = ""
