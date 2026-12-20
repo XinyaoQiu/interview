@@ -4,6 +4,9 @@ from typing import *
 class Solution:
     # Idea: use a stack to remember the string built so far and the repeat
     # count whenever we enter a '[' and restore them on the matching ']'.
+    # Time: O(n * max output factor) - bounded by the length of the decoded
+    # string, since each character is copied once per enclosing repeat.
+    # Space: O(n) for the stack plus the output string.
     def decodeString(self, s: str) -> str:
         if not s:
             return ""
