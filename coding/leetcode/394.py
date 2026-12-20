@@ -32,4 +32,9 @@ if __name__ == "__main__":
     assert sol.decodeString("3[a]2[bc]") == "aaabcbc"
     assert sol.decodeString("3[a2[c]]") == "accaccacc"
     assert sol.decodeString("2[abc]3[cd]ef") == "abcabccdcdcdef"
+    assert sol.decodeString("") == ""
+    assert sol.decodeString("abc") == "abc"
+    assert sol.decodeString("10[a]") == "a" * 10
+    assert sol.decodeString("2[2[2[a]]]") == "a" * 8
+    assert sol.decodeString("1[]x") == "x"
     print("all tests passed")
