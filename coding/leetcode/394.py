@@ -25,3 +25,11 @@ class Solution:
             else:
                 current += ch
         return current
+
+
+if __name__ == "__main__":
+    sol = Solution()
+    assert sol.decodeString("3[a]2[bc]") == "aaabcbc"
+    assert sol.decodeString("3[a2[c]]") == "accaccacc"
+    assert sol.decodeString("2[abc]3[cd]ef") == "abcabccdcdcdef"
+    print("all tests passed")
