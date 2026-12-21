@@ -3,6 +3,7 @@ from typing import *
 
 class Solution:
     def numTrees(self, n: int) -> int:
+        # Time: O(n^2), Space: O(n). The result is the n-th Catalan number.
         # dp[i] = number of structurally unique BSTs with i nodes.
         # Pick each root j: left subtree has j-1 nodes, right has i-j nodes.
         dp = [0] * (n + 1)
