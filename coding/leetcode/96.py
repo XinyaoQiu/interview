@@ -12,3 +12,14 @@ class Solution:
             for j in range(1, i + 1):
                 dp[i] += dp[j - 1] * dp[i - j]
         return dp[n]
+
+
+if __name__ == "__main__":
+    s = Solution()
+    assert s.numTrees(1) == 1
+    assert s.numTrees(2) == 2
+    assert s.numTrees(3) == 5
+    assert s.numTrees(4) == 14
+    assert s.numTrees(5) == 42
+    assert s.numTrees(19) == 1767263190
+    print("all tests passed")
