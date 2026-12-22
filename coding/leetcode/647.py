@@ -5,6 +5,8 @@ class Solution:
     # Count palindromic substrings of s.
     # Idea: every palindrome is determined by its center.
     def countSubstrings(self, s: str) -> int:
+        if not s:
+            return 0
         # brute force: check every substring
         n = len(s)
         count = 0
