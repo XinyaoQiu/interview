@@ -31,4 +31,19 @@ if __name__ == "__main__":
     assert sol.countSubstrings("ab") == 2
     assert sol.countSubstrings("abba") == 6
     assert sol.countSubstrings("racecar") == 10
+
+    # cross-check against brute force on random strings
+    import random
+
+    def brute(s: str) -> int:
+        return sum(
+            s[i:j + 1] == s[i:j + 1][::-1]
+            for i in range(len(s))
+            for j in range(i, len(s))
+        )
+
+    random.seed(0)
+    for _ in range(200):
+        word = "".join(random.choice("ab") for _ in range(random.randint(0, 12)))
+        assert sol.countSubstrings(word) == brute(word), word
     print("all tests passed")
