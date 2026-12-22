@@ -4,6 +4,7 @@ from typing import *
 class Solution:
     # Count palindromic substrings of s.
     # Idea: every palindrome is determined by its center.
+    # Time: O(n^2) worst case (e.g. all same chars), Space: O(1).
     def countSubstrings(self, s: str) -> int:
         if not s:
             return 0
