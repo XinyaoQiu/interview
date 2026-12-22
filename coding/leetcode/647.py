@@ -26,4 +26,9 @@ if __name__ == "__main__":
     sol = Solution()
     assert sol.countSubstrings("abc") == 3
     assert sol.countSubstrings("aaa") == 6
+    assert sol.countSubstrings("") == 0
+    assert sol.countSubstrings("a") == 1
+    assert sol.countSubstrings("ab") == 2
+    assert sol.countSubstrings("abba") == 6
+    assert sol.countSubstrings("racecar") == 10
     print("all tests passed")
