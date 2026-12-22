@@ -6,16 +6,17 @@ class Solution:
     # Idea: every palindrome is determined by its center.
     # Time: O(n^2) worst case (e.g. all same chars), Space: O(1).
     def countSubstrings(self, s: str) -> int:
-        if not s:
-            return 0
-        n = len(s)
         count = 0
-        # 2n - 1 centers: n single characters and n - 1 gaps between characters
-        for center in range(2 * n - 1):
-            left = center // 2
-            right = left + center % 2
-            while left >= 0 and right < n and s[left] == s[right]:
-                count += 1
-                left -= 1
-                right += 1
+        for i in range(len(s)):
+            count += self.expand(s, i, i)      # odd length
+            count += self.expand(s, i, i + 1)  # even length
         return count
+
+    def expand(self, s: str, left: int, right: int) -> int:
+        """Count palindromes growing outward from the given center."""
+        found = 0
+        while left >= 0 and right < len(s) and s[left] == s[right]:
+            found += 1
+            left -= 1
+            right += 1
+        return found
