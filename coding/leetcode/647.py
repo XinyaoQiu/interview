@@ -20,3 +20,10 @@ class Solution:
             left -= 1
             right += 1
         return found
+
+
+if __name__ == "__main__":
+    sol = Solution()
+    assert sol.countSubstrings("abc") == 3
+    assert sol.countSubstrings("aaa") == 6
+    print("all tests passed")
