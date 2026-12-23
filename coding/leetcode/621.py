@@ -37,3 +37,11 @@ class Solution:
         max_freq = max(counts.values(), default=0)
         num_max_freq = sum(1 for c in counts.values() if c == max_freq)
         return max(len(tasks), (max_freq - 1) * (n + 1) + num_max_freq)
+
+
+if __name__ == "__main__":
+    s = Solution()
+    assert s.leastInterval(["A", "A", "A", "B", "B", "B"], 2) == 8
+    assert s.leastInterval(["A", "C", "A", "B", "D", "B"], 1) == 6
+    assert s.leastInterval(["A", "A", "A", "B", "B", "B"], 3) == 10
+    print("all tests passed")
