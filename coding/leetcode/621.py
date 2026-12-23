@@ -6,6 +6,7 @@ from collections import Counter, deque
 class Solution:
     # Idea: the same task must be separated by at least n slots,
     # so the most frequent tasks decide how many idle slots we need.
+    # Heap simulation. Time: O(T * log 26), Space: O(1).
     def leastIntervalHeap(self, tasks: List[str], n: int) -> int:
         if not tasks:
             return 0
@@ -26,6 +27,11 @@ class Solution:
                 heapq.heappush(heap, cooldown.popleft()[1])
         return time
 
+    # Approach: lay out the most frequent task in (max_count - 1) full frames
+    # of size n + 1, then append the final partial frame holding every task
+    # that ties for the max count. If other tasks fill all idle slots, the
+    # answer is just len(tasks).
+    # Time: O(T) to count, Space: O(1) since there are at most 26 task types.
     def leastInterval(self, tasks: List[str], n: int) -> int:
         counts = Counter(tasks)
         max_count = max(counts.values(), default=0)
