@@ -7,6 +7,10 @@ class Solution:
     # Idea: the same task must be separated by at least n slots,
     # so the most frequent tasks decide how many idle slots we need.
     def leastInterval(self, tasks: List[str], n: int) -> int:
+        if not tasks:
+            return 0
+        if n == 0:
+            return len(tasks)
         # simulate time with a max heap of remaining counts
         heap = [-c for c in Counter(tasks).values()]
         heapq.heapify(heap)
