@@ -44,4 +44,9 @@ if __name__ == "__main__":
     assert s.leastInterval(["A", "A", "A", "B", "B", "B"], 2) == 8
     assert s.leastInterval(["A", "C", "A", "B", "D", "B"], 1) == 6
     assert s.leastInterval(["A", "A", "A", "B", "B", "B"], 3) == 10
+    assert s.leastInterval(["A"], 5) == 1
+    assert s.leastInterval(["A", "A", "A", "B", "B", "B"], 0) == 6
+    assert s.leastInterval(["A", "A", "A", "A", "B"], 2) == 10
+    assert s.leastInterval(["A", "B", "C", "D"], 10) == 4
+    assert s.leastInterval([], 3) == 0
     print("all tests passed")
