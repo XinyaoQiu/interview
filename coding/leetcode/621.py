@@ -1,5 +1,6 @@
 from typing import *
 import heapq
+import random
 from collections import Counter, deque
 
 
@@ -49,4 +50,8 @@ if __name__ == "__main__":
     assert s.leastInterval(["A", "A", "A", "A", "B"], 2) == 10
     assert s.leastInterval(["A", "B", "C", "D"], 10) == 4
     assert s.leastInterval([], 3) == 0
+    for _ in range(500):
+        tasks = [random.choice("ABCDE") for _ in range(random.randint(0, 15))]
+        n = random.randint(0, 5)
+        assert s.leastInterval(tasks, n) == s.leastIntervalHeap(tasks, n), (tasks, n)
     print("all tests passed")
