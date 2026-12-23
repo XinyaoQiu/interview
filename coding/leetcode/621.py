@@ -1,8 +1,23 @@
 from typing import *
+import heapq
+from collections import Counter, deque
 
 
 class Solution:
     # Idea: the same task must be separated by at least n slots,
     # so the most frequent tasks decide how many idle slots we need.
     def leastInterval(self, tasks: List[str], n: int) -> int:
-        pass
+        # simulate time with a max heap of remaining counts
+        heap = [-c for c in Counter(tasks).values()]
+        heapq.heapify(heap)
+        cooldown = deque()  # (ready_time, remaining_count)
+        time = 0
+        while heap or cooldown:
+            time += 1
+            if heap:
+                cnt = 1 + heapq.heappop(heap)
+                if cnt:
+                    cooldown.append((time + n, cnt))
+            if cooldown and cooldown[0][0] == time:
+                heapq.heappush(heap, cooldown.popleft()[1])
+        return time
