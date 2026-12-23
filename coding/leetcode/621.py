@@ -27,13 +27,13 @@ class Solution:
                 heapq.heappush(heap, cooldown.popleft()[1])
         return time
 
-    # Approach: lay out the most frequent task in (max_count - 1) full frames
+    # Approach: lay out the most frequent task in (max_freq - 1) full frames
     # of size n + 1, then append the final partial frame holding every task
     # that ties for the max count. If other tasks fill all idle slots, the
     # answer is just len(tasks).
     # Time: O(T) to count, Space: O(1) since there are at most 26 task types.
     def leastInterval(self, tasks: List[str], n: int) -> int:
         counts = Counter(tasks)
-        max_count = max(counts.values(), default=0)
-        num_max = sum(1 for c in counts.values() if c == max_count)
-        return max(len(tasks), (max_count - 1) * (n + 1) + num_max)
+        max_freq = max(counts.values(), default=0)
+        num_max_freq = sum(1 for c in counts.values() if c == max_freq)
+        return max(len(tasks), (max_freq - 1) * (n + 1) + num_max_freq)
