@@ -2,12 +2,21 @@ from typing import *
 
 
 class Solution:
-    # Idea: compare with the sorted array; the mismatched range must be sorted.
+    # Idea: scan left to right tracking the running max; any element below it
+    # must be inside the range (right end). Scan right to left tracking the
+    # running min; any element above it is inside the range (left end).
     def findUnsortedSubarray(self, nums: List[int]) -> int:
-        sorted_nums = sorted(nums)
-        left, right = len(nums), -1
-        for i, (a, b) in enumerate(zip(nums, sorted_nums)):
-            if a != b:
-                left = min(left, i)
-                right = max(right, i)
-        return right - left + 1 if right >= 0 else 0
+        n = len(nums)
+        left, right = 0, -1
+        high, low = float("-inf"), float("inf")
+        for i in range(n):
+            if nums[i] < high:
+                right = i
+            else:
+                high = nums[i]
+            j = n - 1 - i
+            if nums[j] > low:
+                left = j
+            else:
+                low = nums[j]
+        return right - left + 1
