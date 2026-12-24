@@ -2,6 +2,7 @@ from typing import *
 
 
 class Solution:
+    # Time O(n), space O(1). Already sorted input gives right = -1, left = 0 -> 0.
     # Idea: scan left to right tracking the running max; any element below it
     # must be inside the range (right end). Scan right to left tracking the
     # running min; any element above it is inside the range (left end).
