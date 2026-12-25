@@ -29,6 +29,8 @@ class Codec:
 
     def deserialize(self, data: str) -> Optional[TreeNode]:
         """Decodes your encoded data to tree."""
+        if not data:
+            return None
         tokens = data.split(",")
         pos = 0
 
