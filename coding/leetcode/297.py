@@ -1,4 +1,5 @@
 from typing import *
+from collections import deque
 
 
 class TreeNode:
@@ -13,7 +14,18 @@ class TreeNode:
 class Codec:
     def serialize(self, root: Optional[TreeNode]) -> str:
         """Encodes a tree to a single string."""
-        pass
+        out = []
+
+        def dfs(node):
+            if node is None:
+                out.append("#")
+                return
+            out.append(str(node.val))
+            dfs(node.left)
+            dfs(node.right)
+
+        dfs(root)
+        return ",".join(out)
 
     def deserialize(self, data: str) -> Optional[TreeNode]:
         """Decodes your encoded data to tree."""
