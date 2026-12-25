@@ -9,8 +9,12 @@ class TreeNode:
         self.right = None
 
 
-# Idea: encode the tree as a preorder string with a marker for null children,
-# which makes the shape unambiguous and easy to rebuild.
+# Idea: encode the tree as a preorder string with a marker ("#") for null
+# children, which makes the shape unambiguous and easy to rebuild.
+# Both directions use an explicit stack, so deep (skewed) trees do not hit
+# Python's recursion limit.
+# Time: O(n) for serialize and deserialize.
+# Space: O(n) for the output string and the stack.
 class Codec:
     def serialize(self, root: Optional[TreeNode]) -> str:
         """Encodes a tree to a single string."""
