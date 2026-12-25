@@ -83,9 +83,24 @@ if __name__ == "__main__":
         [1, 2, 3, None, None, 4, 5],
         [],
         [1],
+        [-1, -2, -3],
+        [1, 2, None, 3, None, 4, None, 5],
+        [1, None, 2, None, 3, None, 4],
+        [1000, -1000, 0, 1000, None, None, -1000],
     ]
     for vals in cases:
         tree = build(vals)
         assert same(codec.deserialize(codec.serialize(tree)), tree), vals
     assert codec.serialize(build([1, 2, 3, None, None, 4, 5])) == "1,2,#,#,3,4,#,#,5,#,#"
+    assert codec.serialize(None) == "#"
+    assert codec.deserialize("") is None
+    # Deeply skewed tree: must not hit the recursion limit.
+    root = TreeNode(0)
+    cur = root
+    for v in range(1, 5000):
+        cur.left = TreeNode(v)
+        cur = cur.left
+    assert codec.deserialize(codec.serialize(root)).val == 0
+    data = codec.serialize(root)
+    assert data.count("#") == 5001
     print("all tests passed")
