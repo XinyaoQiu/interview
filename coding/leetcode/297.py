@@ -15,16 +15,15 @@ class Codec:
     def serialize(self, root: Optional[TreeNode]) -> str:
         """Encodes a tree to a single string."""
         out = []
-
-        def dfs(node):
+        stack = [root]
+        while stack:
+            node = stack.pop()
             if node is None:
                 out.append("#")
-                return
+                continue
             out.append(str(node.val))
-            dfs(node.left)
-            dfs(node.right)
-
-        dfs(root)
+            stack.append(node.right)
+            stack.append(node.left)
         return ",".join(out)
 
     def deserialize(self, data: str) -> Optional[TreeNode]:
