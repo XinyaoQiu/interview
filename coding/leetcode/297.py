@@ -29,4 +29,18 @@ class Codec:
 
     def deserialize(self, data: str) -> Optional[TreeNode]:
         """Decodes your encoded data to tree."""
-        pass
+        tokens = data.split(",")
+        pos = 0
+
+        def build():
+            nonlocal pos
+            tok = tokens[pos]
+            pos += 1
+            if tok == "#":
+                return None
+            node = TreeNode(int(tok))
+            node.left = build()
+            node.right = build()
+            return node
+
+        return build()
