@@ -31,13 +31,10 @@ class Codec:
         """Decodes your encoded data to tree."""
         if not data:
             return None
-        tokens = data.split(",")
-        pos = 0
+        tokens = deque(data.split(","))
 
         def build():
-            nonlocal pos
-            tok = tokens[pos]
-            pos += 1
+            tok = tokens.popleft()
             if tok == "#":
                 return None
             node = TreeNode(int(tok))
