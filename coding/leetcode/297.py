@@ -30,15 +30,19 @@ class Codec:
         """Decodes your encoded data to tree."""
         if not data:
             return None
-        tokens = deque(data.split(","))
-
-        def build():
-            tok = tokens.popleft()
+        tokens = iter(data.split(","))
+        first = next(tokens)
+        if first == "#":
+            return None
+        root = TreeNode(int(first))
+        # Each stack entry is (parent, side) still waiting for its child.
+        stack = [(root, "right"), (root, "left")]
+        for tok in tokens:
+            parent, side = stack.pop()
             if tok == "#":
-                return None
-            node = TreeNode(int(tok))
-            node.left = build()
-            node.right = build()
-            return node
-
-        return build()
+                continue
+            child = TreeNode(int(tok))
+            setattr(parent, side, child)
+            stack.append((child, "right"))
+            stack.append((child, "left"))
+        return root
