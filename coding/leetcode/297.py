@@ -50,3 +50,42 @@ class Codec:
             stack.append((child, "right"))
             stack.append((child, "left"))
         return root
+
+
+if __name__ == "__main__":
+    codec = Codec()
+
+    def build(vals):
+        """Build a tree from a level-order list using None for missing nodes."""
+        if not vals or vals[0] is None:
+            return None
+        root = TreeNode(vals[0])
+        q = deque([root])
+        i = 1
+        while q and i < len(vals):
+            node = q.popleft()
+            if i < len(vals) and vals[i] is not None:
+                node.left = TreeNode(vals[i])
+                q.append(node.left)
+            i += 1
+            if i < len(vals) and vals[i] is not None:
+                node.right = TreeNode(vals[i])
+                q.append(node.right)
+            i += 1
+        return root
+
+    def same(a, b):
+        if a is None or b is None:
+            return a is b
+        return a.val == b.val and same(a.left, b.left) and same(a.right, b.right)
+
+    cases = [
+        [1, 2, 3, None, None, 4, 5],
+        [],
+        [1],
+    ]
+    for vals in cases:
+        tree = build(vals)
+        assert same(codec.deserialize(codec.serialize(tree)), tree), vals
+    assert codec.serialize(build([1, 2, 3, None, None, 4, 5])) == "1,2,#,#,3,4,#,#,5,#,#"
+    print("all tests passed")
