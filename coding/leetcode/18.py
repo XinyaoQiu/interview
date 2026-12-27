@@ -12,6 +12,11 @@ class Solution:
         for i in range(n):
             if i > 0 and nums[i] == nums[i - 1]:
                 continue
+            # smallest possible sum already too big, or largest too small
+            if nums[i] * 4 > target:
+                break
+            if nums[i] + nums[n - 3] + nums[n - 2] + nums[n - 1] < target:
+                continue
             for j in range(i + 1, n):
                 if j > i + 1 and nums[j] == nums[j - 1]:
                     continue
