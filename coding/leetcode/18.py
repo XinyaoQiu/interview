@@ -3,6 +3,8 @@ from typing import *
 
 class Solution:
     # Sort the array, fix two numbers, then find the other two with two pointers.
+    # Skip duplicates at every level so each quadruplet appears once.
+    # Time: O(n^3), Space: O(1) extra (ignoring the output and sorting).
     def fourSum(self, nums: List[int], target: int) -> List[List[int]]:
         n = len(nums)
         if n < 4:
