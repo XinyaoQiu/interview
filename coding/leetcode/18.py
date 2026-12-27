@@ -36,3 +36,16 @@ class Solution:
                     else:
                         hi -= 1
         return res
+
+
+if __name__ == "__main__":
+    s = Solution()
+    def norm(x):
+        return sorted(sorted(q) for q in x)
+    assert norm(s.fourSum([1, 0, -1, 0, -2, 2], 0)) == norm([[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]])
+    assert s.fourSum([2, 2, 2, 2, 2], 8) == [[2, 2, 2, 2]]
+    assert s.fourSum([1, 2, 3], 6) == []
+    assert s.fourSum([0, 0, 0, 0], 1) == []
+    assert s.fourSum([-3, -1, 0, 2, 4, 5], 2) == [[-3, -1, 2, 4]]
+    assert s.fourSum([1000000000] * 4, -294967296) == []
+    print("all tests passed")
