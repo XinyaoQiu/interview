@@ -12,14 +12,14 @@ class TreeNode:
 # (then its children are free to be robbed or not).
 class Solution:
     def rob(self, root: Optional[TreeNode]) -> int:
-        if not root:
-            return 0
-        # Option 1: rob this node, then skip its children and take grandchildren.
-        robbed = root.val
-        if root.left:
-            robbed += self.rob(root.left.left) + self.rob(root.left.right)
-        if root.right:
-            robbed += self.rob(root.right.left) + self.rob(root.right.right)
-        # Option 2: skip this node and solve both subtrees independently.
-        skipped = self.rob(root.left) + self.rob(root.right)
-        return max(robbed, skipped)
+        # dfs returns (best if this node is robbed, best if it is skipped)
+        def dfs(node: Optional[TreeNode]) -> Tuple[int, int]:
+            if not node:
+                return 0, 0
+            left_rob, left_skip = dfs(node.left)
+            right_rob, right_skip = dfs(node.right)
+            rob_this = node.val + left_skip + right_skip
+            skip_this = max(left_rob, left_skip) + max(right_rob, right_skip)
+            return rob_this, skip_this
+
+        return max(dfs(root))
