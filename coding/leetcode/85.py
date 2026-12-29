@@ -7,19 +7,24 @@ class Solution:
     def maximalRectangle(self, matrix: List[List[str]]) -> int:
         if not matrix or not matrix[0]:
             return 0
-        m, n = len(matrix), len(matrix[0])
-        # width[i][j]: number of consecutive '1's ending at (i, j) in row i
-        width = [[0] * n for _ in range(m)]
+        n = len(matrix[0])
+        heights = [0] * n
         best = 0
-        for i in range(m):
+        for row in matrix:
             for j in range(n):
-                if matrix[i][j] == "1":
-                    width[i][j] = (width[i][j - 1] if j > 0 else 0) + 1
-                    # extend upward, shrinking the width as needed
-                    w = width[i][j]
-                    for k in range(i, -1, -1):
-                        w = min(w, width[k][j])
-                        if w == 0:
-                            break
-                        best = max(best, w * (i - k + 1))
+                heights[j] = heights[j] + 1 if row[j] == "1" else 0
+            best = max(best, self.largestRectangleArea(heights))
+        return best
+
+    def largestRectangleArea(self, heights: List[int]) -> int:
+        # monotonic stack of indices with increasing heights;
+        # the trailing 0 flushes everything left on the stack
+        stack = []
+        best = 0
+        for i, h in enumerate(heights + [0]):
+            while stack and heights[stack[-1]] >= h:
+                height = heights[stack.pop()]
+                left = stack[-1] if stack else -1
+                best = max(best, height * (i - left - 1))
+            stack.append(i)
         return best
