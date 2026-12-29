@@ -4,6 +4,7 @@ from typing import *
 class Solution:
     # Idea: treat each row as the base of a histogram of consecutive '1's
     # above it, then find the largest rectangle in that histogram.
+    # Time: O(m * n), Space: O(n)
     def maximalRectangle(self, matrix: List[List[str]]) -> int:
         if not matrix or not matrix[0]:
             return 0
@@ -28,3 +29,22 @@ class Solution:
                 best = max(best, height * (i - left - 1))
             stack.append(i)
         return best
+
+
+if __name__ == "__main__":
+    s = Solution()
+    cases = [
+        ([["1", "0", "1", "0", "0"], ["1", "0", "1", "1", "1"],
+          ["1", "1", "1", "1", "1"], ["1", "0", "0", "1", "0"]], 6),
+        ([["0"]], 0),
+        ([["1"]], 1),
+        ([["0", "0"], ["0", "0"]], 0),
+        ([["1", "1"], ["1", "1"]], 4),
+        ([["1", "1", "1", "1"]], 4),
+        ([["1"], ["1"], ["0"], ["1"]], 2),
+        ([], 0),
+    ]
+    for matrix, expected in cases:
+        got = s.maximalRectangle(matrix)
+        assert got == expected, (matrix, got, expected)
+    print("all tests passed")
