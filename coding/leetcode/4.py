@@ -46,4 +46,15 @@ if __name__ == "__main__":
     assert s.findMedianSortedArrays([-5, -3], [-4]) == -4.0
     assert s.findMedianSortedArrays([1, 2, 3], [10, 11, 12]) == 6.5
     assert s.findMedianSortedArrays([10, 11, 12], [1, 2, 3]) == 6.5
-    print("basic tests passed")
+    # randomized check against a sort-based reference
+    import random
+    for _ in range(500):
+        x = sorted(random.randint(-20, 20) for _ in range(random.randint(0, 8)))
+        y = sorted(random.randint(-20, 20) for _ in range(random.randint(0, 8)))
+        if not x and not y:
+            continue
+        z = sorted(x + y)
+        k = len(z)
+        expected = float(z[k // 2]) if k % 2 else (z[k // 2 - 1] + z[k // 2]) / 2
+        assert s.findMedianSortedArrays(x, y) == expected, (x, y)
+    print("all tests passed")
