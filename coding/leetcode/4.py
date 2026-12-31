@@ -39,4 +39,11 @@ if __name__ == "__main__":
     assert s.findMedianSortedArrays([1, 3], [2]) == 2.0
     assert s.findMedianSortedArrays([1, 2], [3, 4]) == 2.5
     assert s.findMedianSortedArrays([0, 0], [0, 0]) == 0.0
+    # edge cases: one empty array, single elements, negatives, disjoint ranges
+    assert s.findMedianSortedArrays([], [1]) == 1.0
+    assert s.findMedianSortedArrays([2], []) == 2.0
+    assert s.findMedianSortedArrays([], [2, 3]) == 2.5
+    assert s.findMedianSortedArrays([-5, -3], [-4]) == -4.0
+    assert s.findMedianSortedArrays([1, 2, 3], [10, 11, 12]) == 6.5
+    assert s.findMedianSortedArrays([10, 11, 12], [1, 2, 3]) == 6.5
     print("basic tests passed")
