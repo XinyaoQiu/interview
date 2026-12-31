@@ -3,6 +3,9 @@ from typing import *
 # Median of two sorted arrays.
 # Idea: the median splits the combined elements into a left half and a right half.
 # Binary search how many elements of the shorter array go into the left half.
+#
+# Time: O(log(min(m, n))), Space: O(1).
+# The partition is valid when a_left <= b_right and b_left <= a_right.
 class Solution:
     def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:
         if not nums1 and not nums2:
