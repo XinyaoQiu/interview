@@ -5,6 +5,8 @@ from typing import *
 class Solution:
     def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:
         # first working solution: merge both arrays, then take the middle
+        if not nums1 and not nums2:
+            return 0.0
         merged = []
         i = j = 0
         while i < len(nums1) and j < len(nums2):
