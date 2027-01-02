@@ -19,3 +19,11 @@ class Solution:
             else:
                 last_end = intervals[i][1]
         return removed
+
+
+if __name__ == "__main__":
+    s = Solution()
+    assert s.eraseOverlapIntervals([[1, 2], [2, 3], [3, 4], [1, 3]]) == 1
+    assert s.eraseOverlapIntervals([[1, 2], [1, 2], [1, 2]]) == 2
+    assert s.eraseOverlapIntervals([[1, 2], [2, 3]]) == 0
+    print("all tests passed")
