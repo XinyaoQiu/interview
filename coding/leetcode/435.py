@@ -2,6 +2,8 @@ from typing import *
 
 
 class Solution:
+    # Time: O(n log n) for sorting, Space: O(n) for the sorted copy.
+    # Touching intervals like [1,2] and [2,3] do not overlap.
     # Idea: keep as many non-overlapping intervals as possible;
     # the answer is the total count minus the number we can keep.
     def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:
