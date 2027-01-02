@@ -26,4 +26,8 @@ if __name__ == "__main__":
     assert s.eraseOverlapIntervals([[1, 2], [2, 3], [3, 4], [1, 3]]) == 1
     assert s.eraseOverlapIntervals([[1, 2], [1, 2], [1, 2]]) == 2
     assert s.eraseOverlapIntervals([[1, 2], [2, 3]]) == 0
+    assert s.eraseOverlapIntervals([]) == 0
+    assert s.eraseOverlapIntervals([[5, 6]]) == 0
+    assert s.eraseOverlapIntervals([[1, 100], [11, 22], [1, 11], [2, 12]]) == 2
+    assert s.eraseOverlapIntervals([[-5, -1], [-3, 0], [0, 4]]) == 1
     print("all tests passed")
