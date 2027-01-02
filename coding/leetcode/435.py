@@ -11,11 +11,11 @@ class Solution:
             return 0
         # Greedy: sort by end, always keep the interval that ends earliest.
         intervals = sorted(intervals, key=lambda x: x[1])
-        end = intervals[0][1]
+        last_end = intervals[0][1]
         removed = 0
         for i in range(1, len(intervals)):
-            if intervals[i][0] < end:
+            if intervals[i][0] < last_end:
                 removed += 1
             else:
-                end = intervals[i][1]
+                last_end = intervals[i][1]
         return removed
